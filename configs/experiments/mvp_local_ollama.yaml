@@ -1,0 +1,40 @@
+# Local open-weight models through Ollama (CPU only on this machine: slow, see README).
+experiment: mvp_local_ollama
+description: "MVP run with local Qwen3 models via Ollama. Synthetic data; scores are pipeline evidence, not study results."
+
+protocol:
+  version: protocol/v1.1-siia
+  research_mode: true
+  few_shot: synthetic_template
+
+cutoffs:
+  bpv: 15
+  surge: 55
+  status: PROVISIONAL
+  source: "see mvp_pipeline_selftest.yaml"
+
+library:
+  registry: configs/library.yaml
+  chunking: {tokenizer: "tiktoken:cl100k_base", chunk_tokens: 512, overlap_tokens: 64}
+
+retrieval:
+  query_set: configs/queries/retrieval_v1.yaml
+  overrides: {}
+
+dataset:
+  path: datasets/synthetic_v1
+  reports: all
+
+repeats: 3        # protocol: every report 3 times; override with --repeats for smoke tests
+
+models:
+  - key: qwen3-1.7b
+    provider: ollama
+    model: "qwen3:1.7b"
+    params: {temperature: 0, top_p: 1, seed: 42, num_ctx: 32768, num_predict: 16384, think: true, timeout_s: 7200}
+    rationale: "Smallest local model available; lower bound on capability, and fast enough on CPU to exercise the pipeline."
+  - key: qwen3-8b
+    provider: ollama
+    model: "qwen3:8b"
+    params: {temperature: 0, top_p: 1, seed: 42, num_ctx: 32768, num_predict: 16384, think: true, timeout_s: 14400}
+    rationale: "Largest local model that fits this machine's 15 GB RAM with a 32k context; open-weight comparison point (data never leaves the machine)."

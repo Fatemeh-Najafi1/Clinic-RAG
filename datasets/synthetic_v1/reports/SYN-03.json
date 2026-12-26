@@ -1,0 +1,364 @@
+{
+ "report_code": "SYN-03",
+ "patient": {
+  "age": 59,
+  "sex": "male",
+  "on_antihypertensive_treatment": true,
+  "rhythm": "sinus",
+  "office_bp": {
+   "sbp": 128,
+   "dbp": 79
+  }
+ },
+ "sleep_data": {
+  "actigraphy": null,
+  "position": null,
+  "diary": {
+   "sleep_start": "23:00",
+   "sleep_end": "06:30"
+  }
+ },
+ "expected_readings": 48,
+ "artifact_reported": false,
+ "readings": [
+  {
+   "time": "08:00",
+   "sbp": 155,
+   "dbp": 92,
+   "hr": 72,
+   "valid": true
+  },
+  {
+   "time": "08:30",
+   "sbp": 146,
+   "dbp": 89,
+   "hr": 73,
+   "valid": true
+  },
+  {
+   "time": "09:00",
+   "sbp": 140,
+   "dbp": 86,
+   "hr": 69,
+   "valid": true
+  },
+  {
+   "time": "09:30",
+   "sbp": 139,
+   "dbp": 92,
+   "hr": 70,
+   "valid": true
+  },
+  {
+   "time": "10:00",
+   "sbp": 146,
+   "dbp": 94,
+   "hr": 74,
+   "valid": true
+  },
+  {
+   "time": "10:30",
+   "sbp": 145,
+   "dbp": 89,
+   "hr": 72,
+   "valid": true
+  },
+  {
+   "time": "11:00",
+   "sbp": 139,
+   "dbp": 90,
+   "hr": 71,
+   "valid": true
+  },
+  {
+   "time": "11:30",
+   "sbp": 146,
+   "dbp": 91,
+   "hr": 73,
+   "valid": true
+  },
+  {
+   "time": "12:00",
+   "sbp": 141,
+   "dbp": 87,
+   "hr": 73,
+   "valid": true
+  },
+  {
+   "time": "12:30",
+   "sbp": 145,
+   "dbp": 91,
+   "hr": 77,
+   "valid": true
+  },
+  {
+   "time": "13:00",
+   "sbp": 148,
+   "dbp": 88,
+   "hr": 73,
+   "valid": true
+  },
+  {
+   "time": "13:30",
+   "sbp": 138,
+   "dbp": 91,
+   "hr": 67,
+   "valid": true
+  },
+  {
+   "time": "14:00",
+   "sbp": 149,
+   "dbp": 87,
+   "hr": 77,
+   "valid": true
+  },
+  {
+   "time": "14:30",
+   "sbp": 142,
+   "dbp": 87,
+   "hr": 77,
+   "valid": true
+  },
+  {
+   "time": "15:00",
+   "sbp": 143,
+   "dbp": 93,
+   "hr": 68,
+   "valid": true
+  },
+  {
+   "time": "15:30",
+   "sbp": 144,
+   "dbp": 86,
+   "hr": 76,
+   "valid": true
+  },
+  {
+   "time": "16:00",
+   "sbp": 147,
+   "dbp": 94,
+   "hr": 69,
+   "valid": true
+  },
+  {
+   "time": "16:30",
+   "sbp": 138,
+   "dbp": 90,
+   "hr": 77,
+   "valid": true
+  },
+  {
+   "time": "17:00",
+   "sbp": 148,
+   "dbp": 87,
+   "hr": 71,
+   "valid": true
+  },
+  {
+   "time": "17:30",
+   "sbp": 144,
+   "dbp": 91,
+   "hr": 70,
+   "valid": true
+  },
+  {
+   "time": "18:00",
+   "sbp": 144,
+   "dbp": 92,
+   "hr": 74,
+   "valid": true
+  },
+  {
+   "time": "18:30",
+   "sbp": 142,
+   "dbp": 87,
+   "hr": 67,
+   "valid": true
+  },
+  {
+   "time": "19:00",
+   "sbp": 145,
+   "dbp": 87,
+   "hr": 70,
+   "valid": true
+  },
+  {
+   "time": "19:30",
+   "sbp": 139,
+   "dbp": 91,
+   "hr": 72,
+   "valid": true
+  },
+  {
+   "time": "20:00",
+   "sbp": 147,
+   "dbp": 87,
+   "hr": 76,
+   "valid": true
+  },
+  {
+   "time": "20:30",
+   "sbp": 144,
+   "dbp": 91,
+   "hr": 69,
+   "valid": true
+  },
+  {
+   "time": "21:00",
+   "sbp": 139,
+   "dbp": 91,
+   "hr": 72,
+   "valid": true
+  },
+  {
+   "time": "21:30",
+   "sbp": 137,
+   "dbp": 92,
+   "hr": 71,
+   "valid": true
+  },
+  {
+   "time": "22:00",
+   "sbp": 137,
+   "dbp": 87,
+   "hr": 76,
+   "valid": true
+  },
+  {
+   "time": "22:30",
+   "sbp": 140,
+   "dbp": 92,
+   "hr": 77,
+   "valid": true
+  },
+  {
+   "time": "23:00",
+   "sbp": 126,
+   "dbp": 79,
+   "hr": 64,
+   "valid": true
+  },
+  {
+   "time": "23:30",
+   "sbp": 119,
+   "dbp": 79,
+   "hr": 65,
+   "valid": true
+  },
+  {
+   "time": "00:00",
+   "sbp": 119,
+   "dbp": 72,
+   "hr": 58,
+   "valid": true
+  },
+  {
+   "time": "00:30",
+   "sbp": 124,
+   "dbp": 71,
+   "hr": 59,
+   "valid": true
+  },
+  {
+   "time": "01:00",
+   "sbp": 121,
+   "dbp": 79,
+   "hr": 56,
+   "valid": true
+  },
+  {
+   "time": "01:30",
+   "sbp": 120,
+   "dbp": 78,
+   "hr": 65,
+   "valid": true
+  },
+  {
+   "time": "02:00",
+   "sbp": 128,
+   "dbp": 72,
+   "hr": 59,
+   "valid": true
+  },
+  {
+   "time": "02:30",
+   "sbp": 121,
+   "dbp": 77,
+   "hr": 63,
+   "valid": true
+  },
+  {
+   "time": "03:00",
+   "sbp": 122,
+   "dbp": 76,
+   "hr": 62,
+   "valid": true
+  },
+  {
+   "time": "03:30",
+   "sbp": 124,
+   "dbp": 76,
+   "hr": 61,
+   "valid": true
+  },
+  {
+   "time": "04:00",
+   "sbp": 122,
+   "dbp": 72,
+   "hr": 63,
+   "valid": true
+  },
+  {
+   "time": "04:30",
+   "sbp": 122,
+   "dbp": 79,
+   "hr": 63,
+   "valid": true
+  },
+  {
+   "time": "05:00",
+   "sbp": 125,
+   "dbp": 76,
+   "hr": 62,
+   "valid": true
+  },
+  {
+   "time": "05:30",
+   "sbp": 127,
+   "dbp": 72,
+   "hr": 62,
+   "valid": true
+  },
+  {
+   "time": "06:00",
+   "sbp": 124,
+   "dbp": 71,
+   "hr": 60,
+   "valid": true
+  },
+  {
+   "time": "06:30",
+   "sbp": 157,
+   "dbp": 88,
+   "hr": 74,
+   "valid": true
+  },
+  {
+   "time": "07:00",
+   "sbp": 148,
+   "dbp": 93,
+   "hr": 75,
+   "valid": true
+  },
+  {
+   "time": "07:30",
+   "sbp": 150,
+   "dbp": 92,
+   "hr": 70,
+   "valid": true
+  }
+ ],
+ "device_summary": {
+  "note": "not provided"
+ }
+}

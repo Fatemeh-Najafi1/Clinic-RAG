@@ -1,0 +1,32 @@
+{
+  "description": "Research-mode extension. Merged into output_schema.json as a required top-level property 'item_rationales'. The protocol answer (Items 1-17) is validated separately against the unmodified output_schema.json.",
+  "item_keys": [
+    "item01_adequacy", "item02_sleep_window",
+    "item03_mean_24h", "item04_mean_awake", "item05_mean_asleep", "item06_dip_percent_sbp",
+    "item07_htn_24h", "item08_htn_awake", "item09_htn_asleep", "item10_dipping",
+    "item11_white_coat", "item12_masked",
+    "item13_bpv", "item14_morning_surge",
+    "item15_high_risk_flags", "item16_certainty", "item17_summary_fa"
+  ],
+  "rationale": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reasoning", "evidence"],
+    "properties": {
+      "reasoning": { "type": "string", "minLength": 1 },
+      "evidence": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["chunk_id", "quote"],
+          "properties": {
+            "chunk_id": { "type": "string", "minLength": 1 },
+            "quote": { "type": "string", "minLength": 1, "maxLength": 300 }
+          }
+        }
+      }
+    }
+  }
+}

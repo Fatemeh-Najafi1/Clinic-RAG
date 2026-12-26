@@ -1,0 +1,58 @@
+# Cloud models. Needs ANTHROPIC_API_KEY and GEMINI_API_KEY (or GOOGLE_API_KEY) in the environment.
+# Pick Gemini model ids from `python -m abpm_rag list-models google` — do not guess them.
+experiment: mvp_cloud
+description: "MVP run with Anthropic and Google models. Synthetic data; scores are pipeline evidence, not study results."
+
+protocol:
+  version: protocol/v1.1-siia
+  research_mode: true
+  few_shot: synthetic_template
+
+cutoffs:
+  bpv: 15
+  surge: 55
+  status: PROVISIONAL
+  source: "see mvp_pipeline_selftest.yaml"
+
+library:
+  registry: configs/library.yaml
+  chunking: {tokenizer: "tiktoken:cl100k_base", chunk_tokens: 512, overlap_tokens: 64}
+
+retrieval:
+  query_set: configs/queries/retrieval_v1.yaml
+  overrides: {}
+
+dataset:
+  path: datasets/synthetic_v1
+  reports: all
+
+repeats: 3
+
+models:
+  # Same family at three capability/price points: isolates the effect of model capability.
+  # Prices: Anthropic first-party list prices (USD per million tokens) as of 2026-11-03.
+  - key: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    params: {effort: high, max_tokens: 32000}
+    price_per_mtok: {input: 4.0, output: 20.0, as_of: "2026-11-03", source: "Anthropic pricing"}
+    rationale: "Highest-capability Claude tier; upper bound for protocol adherence and arithmetic."
+  - key: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    params: {effort: high, max_tokens: 32000}
+    price_per_mtok: {input: 2.0, output: 10.0, as_of: "2026-11-03", source: "Anthropic pricing"}
+    rationale: "Mid tier at half the price; tests whether the extra capability of Opus is needed."
+  - key: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    params: {effort: high, max_tokens: 32000}
+    price_per_mtok: {input: 0.10, output: 0.50, as_of: "2026-11-03", source: "Anthropic pricing"}
+    rationale: "Smallest Claude tier; cost floor."
+  # Google: fill in from `list-models google`, then uncomment.
+  # - key: gemini-XXX
+  #   provider: google
+  #   model: "<model id from list-models>"
+  #   params: {temperature: 0, top_p: 1, seed: 42, max_output_tokens: 32000}
+  #   price_per_mtok: null      # fill from Google's pricing page with the date
+  #   rationale: "Second provider; tests whether results generalise beyond one model family."

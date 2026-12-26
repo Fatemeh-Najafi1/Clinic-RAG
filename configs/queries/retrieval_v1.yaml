@@ -1,0 +1,27 @@
+# Fixed retrieval queries, protocol v1.0 file 05 section A (verbatim).
+# The same queries are run for every report, so retrieved passages cannot differ between
+# reports. Add new query sets as new files (retrieval_v2.yaml, ...); never edit a used one.
+query_set_id: retrieval_v1
+source: protocol/v1.0/user_message_and_retrieval.md, section A
+queries:
+  - id: Q1
+    supports: "Step 0"
+    text: "ABPM quality criteria minimum valid readings daytime night-time percentage"
+  - id: Q2
+    supports: "Step 1"
+    text: "definition of sleep and awake periods ABPM diary actigraphy"
+  - id: Q3
+    supports: "Steps 2-3"
+    text: "ambulatory blood pressure thresholds hypertension 24-hour daytime night-time ESH 2023"
+  - id: Q4
+    supports: "Step 3"
+    text: "nocturnal dipping classification dipper non-dipper extreme reverse dipper night-to-day ratio"
+  - id: Q5
+    supports: "Step 4"
+    text: "white-coat hypertension masked hypertension definition out-of-office ABPM treated uncontrolled"
+  - id: Q6
+    supports: "Step 5"
+    text: "blood pressure variability weighted standard deviation 24-hour ambulatory"
+  - id: Q7
+    supports: "Step 6"
+    text: "morning blood pressure surge sleep-trough definition"

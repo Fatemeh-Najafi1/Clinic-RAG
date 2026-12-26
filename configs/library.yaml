@@ -1,0 +1,122 @@
+# Guideline library registry.
+#
+# Every guideline the retriever can search is declared here, with where its text lives,
+# its priority, and how compiled-PDF pages map back to the original publication.
+# The build (python -m abpm_rag build-library) refuses to run if a source file's sha256
+# does not match, so a chunk id always refers to exactly one known text.
+#
+# priority: 1 = highest. Decided by the supervisor (verbal, 2026-12-26): SIIA first,
+#           then ESH sources, then ESC 2024 (background only).
+# status:   active           -> chunked and searchable
+#           pending_official -> registered but NOT ingested (e.g. only a draft is available)
+
+library_version: "lib-2026-12-26a"
+
+sources:
+  compilation:
+    path: data/sources/abpm_compilation_1405-10-04.pdf
+    sha256: b737aa773560f94fa11d68d3f7dd0c03de42008ebf290cde54fef2560e7d22f9
+    description: >
+      "هولتر فشار خون: مجموعهٔ منابع" — 722-page compilation of guideline excerpts and papers,
+      compiled for Dr. M.T. Najafi (1405-10-04). Personal-use copy: do not commit or redistribute.
+
+# Lines dropped from every page before chunking (running headers, footers, watermarks).
+common_drop_line_patterns:
+  - '^Copyright © \d{4} Wolters Kluwer Health, Inc\. All rights reserved\.$'
+  - '^Downloaded from .*$'
+  - '^RECENT DRAFT$'
+  - '^\d{3,4}$'                       # bare page numbers
+  - '^www\.jhypertension\.com.*$'
+  - '^Journal of Hypertension\s*Volume.*$'
+
+guidelines:
+  - id: SIIA2024
+    title: "Standards for the Implementation, Analysis, Interpretation, and Reporting of Ambulatory Blood Pressure Monitoring"
+    organization: Italian Society of Hypertension (SIIA)
+    doc_type: position paper / standards
+    citation: "Omboni S, et al. High Blood Press Cardiovasc Prev 2024;31:425–436"
+    doi: 10.1007/s40292-024-00670-0
+    year: 2024
+    priority: 1
+    status: active
+    source: compilation
+    compiled_pages: [15, 24]          # p25-26 are the reference list
+    page_map: {type: offset, compiled_start: 15, original_start: 425}
+    drop_line_patterns:
+      - '^S\. Omboni et al\.$'
+      - '^Standards for the Implementation, Analysis, Interpretation, and Reporting of ABPM$'
+
+  - id: ESH2021-MEAS
+    title: "2021 European Society of Hypertension practice guidelines for office and out-of-office blood pressure measurement"
+    organization: European Society of Hypertension (ESH)
+    doc_type: practice guideline
+    citation: "Stergiou GS, et al. J Hypertens 2021;39:1293–1302"
+    doi: 10.1097/HJH.0000000000002843
+    year: 2021
+    priority: 2
+    status: active
+    source: compilation
+    compiled_pages: [4, 12]           # p13 = conflicts of interest + references
+    page_map: {type: offset, compiled_start: 4, original_start: 1293}
+
+  - id: ESH-PP-NOCT-2025
+    title: "Nocturnal blood pressure: pathophysiology, measurement and clinical implications. Position paper of the European Society of Hypertension"
+    organization: European Society of Hypertension (ESH)
+    doc_type: position paper
+    citation: "Parati G, et al. J Hypertens 2025;43:1296–1318"
+    doi: 10.1097/HJH.0000000000004053
+    year: 2025
+    priority: 2
+    status: active
+    source: compilation
+    compiled_pages: [127, 144]
+    end_marker: '^ACKNOWLEDGEMENTS$'  # text from this line on the last page is dropped
+    page_map: {type: offset, compiled_start: 127, original_start: 1296}
+
+  - id: ESH-PP-BPV-2023
+    title: "Blood pressure variability: methodological aspects, clinical relevance and practical indications for management — a European Society of Hypertension position paper"
+    organization: European Society of Hypertension (ESH)
+    doc_type: position paper
+    citation: "Parati G, et al. J Hypertens 2023;41:527–544"
+    doi: 10.1097/HJH.0000000000003363
+    year: 2023
+    priority: 2
+    status: active
+    source: compilation
+    compiled_pages: [177, 188]        # p189 starts with acknowledgements + references
+    page_map: {type: offset, compiled_start: 177, original_start: 527}
+
+  - id: ESC2024
+    title: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension (ABPM-related excerpts)"
+    organization: European Society of Cardiology (ESC)
+    doc_type: guideline (excerpts)
+    citation: "McEvoy JW, et al. Eur Heart J 2024;45:3912–4018"
+    doi: 10.1093/eurheartj/ehae178
+    year: 2024
+    priority: 3
+    status: active
+    source: compilation
+    compiled_pages: [52, 68]
+    # Excerpt: the compilation's divider page (p51) lists which original PDF page each
+    # compiled page is. Journal page = 3911 + original PDF page.
+    page_map:
+      type: explicit
+      original_pdf_page: {52: 1, 53: 12, 54: 19, 55: 22, 56: 23, 57: 24, 58: 25, 59: 26, 60: 32,
+                          61: 39, 62: 40, 63: 42, 64: 50, 65: 60, 66: 68, 67: 69, 68: 79}
+      journal_page_offset: 3911
+
+  - id: ESH2023
+    title: "2023 ESH Guidelines for the management of arterial hypertension"
+    organization: European Society of Hypertension (ESH)
+    doc_type: guideline
+    citation: "Mancia G, Kreutz R, et al. J Hypertens 2023;41:1874–2071"
+    doi: 10.1097/HJH.0000000000003480
+    year: 2023
+    priority: 2
+    status: pending_official
+    status_note: >
+      The compilation (pages 28-50) contains only a pre-publication draft ("RECENT DRAFT").
+      The published version is subscription-only (Europe PMC: not open access). Not ingested
+      until the official file is supplied.
+    source: compilation
+    compiled_pages: [28, 50]

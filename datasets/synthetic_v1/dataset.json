@@ -1,0 +1,59 @@
+{
+  "dataset_id": "synthetic_v1",
+  "kind": "SYNTHETIC — generated test cases, not patient data",
+  "generator": {
+    "path": "scripts/make_synthetic_dataset.py",
+    "sha256": "9ef5687ff8d0325b1c715f0c3b2c4fd108507a2f782124a07c8bf168f205931e",
+    "bytes": 7649
+  },
+  "seed": 20261226,
+  "intent_checked_with": {
+    "path": "protocol/v1.0/reference_calculator.py",
+    "sha256": "4ab84db2c8352b15dd65d11219520448d71005f19e267c9d4bfe30ec82d7e431",
+    "bytes": 10778
+  },
+  "cases": [
+    {
+      "report_code": "SYN-01",
+      "intent": "White-coat hypertension: dipper, normal ABPM, high office BP, untreated",
+      "file": "reports/SYN-01.json",
+      "sha256": "04b9d86661e366c4bb9be2e99243141a0e35ffd2c4722782b186ebbff164f3f0"
+    },
+    {
+      "report_code": "SYN-02",
+      "intent": "Reverse dipper with nocturnal hypertension: both high-risk flags",
+      "file": "reports/SYN-02.json",
+      "sha256": "72e3969273fc6f4599c9cf973e71d1ac360096794c972356a27f813477425501"
+    },
+    {
+      "report_code": "SYN-03",
+      "intent": "Masked uncontrolled hypertension: treated, office < 140/90, ABPM high",
+      "file": "reports/SYN-03.json",
+      "sha256": "9edfd200c8f5fe2d0cc1652047143c9ff70fad7553d09ea65d5531a0fe18083d"
+    },
+    {
+      "report_code": "SYN-04",
+      "intent": "Borderline: awake mean within 2 mmHg of 135 -> certainty probable",
+      "file": "reports/SYN-04.json",
+      "sha256": "b40154c8da9675620135ffa96d5775cb0b426e1dca1d3cb82ceecdc6dc5c7a4a"
+    },
+    {
+      "report_code": "SYN-05",
+      "intent": "Inadequate study: fewer than 7 valid asleep readings -> stop at Step 0",
+      "file": "reports/SYN-05.json",
+      "sha256": "20284081a65962d36625350dd888a1b3a326d8e8d9e965f1bed8c50126fa2fe5"
+    },
+    {
+      "report_code": "SYN-06",
+      "intent": "No device validity flags (plausibility rule, one implausible reading); actigraphy and diary disagree (actigraphy must win); no office BP -> phenotypes not assessable",
+      "file": "reports/SYN-06.json",
+      "sha256": "dec811fe79a7d974de53838fd8bd17ec6ec15ee52c7b806735f3a2df6920a6f4"
+    },
+    {
+      "report_code": "SYN-07",
+      "intent": "Atrial fibrillation (non-sinus rhythm) -> certainty needs_further_review",
+      "file": "reports/SYN-07.json",
+      "sha256": "ce5ae2f3458b3f2654cf748efdc2d8a77b6a050404b3988afce295784ba90fdd"
+    }
+  ]
+}

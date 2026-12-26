@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Guideline source PDFs: copyrighted, personal-use copy. Never commit.
+data/
+
+# Generated from the PDFs (contain guideline text) and model caches. Rebuildable from
+# configs/library.yaml + the source PDF; build manifests record every hash.
+artifacts/
+
+# Run records contain the full prompts (with guideline passages). Kept local by default.
+# To archive a run, copy it elsewhere or remove this line deliberately.
+runs/
+
+# Secrets
+.env

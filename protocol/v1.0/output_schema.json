@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "abpm-rag-output-v1.0",
+  "title": "ABPM interpretation output — Protocol v1.0 (Items 1–17; Item 18 is computed later by the investigator)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_code", "protocol_version",
+    "item01_adequacy", "item02_sleep_window",
+    "item03_mean_24h", "item04_mean_awake", "item05_mean_asleep", "item06_dip_percent_sbp",
+    "item07_htn_24h", "item08_htn_awake", "item09_htn_asleep", "item10_dipping",
+    "item11_white_coat", "item12_masked",
+    "item13_bpv", "item14_morning_surge",
+    "item15_high_risk_flags", "item16_certainty", "item17_summary_fa"
+  ],
+  "$defs": {
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "chunk_id values from retrieved_passages, or \"PROTOCOL\""
+    },
+    "num": { "type": ["number", "null"] },
+    "bp_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sbp", "dbp"],
+      "properties": {
+        "sbp": { "$ref": "#/$defs/num" },
+        "dbp": { "$ref": "#/$defs/num" }
+      }
+    },
+    "yes_no": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "citations"],
+      "properties": {
+        "result": { "enum": ["yes", "no", "not_determinable"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+    "phenotype": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "treated_label", "citations"],
+      "properties": {
+        "result": { "enum": ["yes", "no", "not_assessable", "not_determinable"] },
+        "treated_label": { "type": "boolean" },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+    "hhmm": { "type": ["string", "null"], "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+  },
+  "properties": {
+    "report_code": { "type": "string" },
+    "protocol_version": { "const": "1.0" },
+
+    "item01_adequacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid_percent", "valid_awake", "valid_asleep", "artifact", "sleep_source_available", "result", "reason", "citations"],
+      "properties": {
+        "valid_percent": { "$ref": "#/$defs/num" },
+        "valid_awake": { "type": ["integer", "null"] },
+        "valid_asleep": { "type": ["integer", "null"] },
+        "artifact": { "type": "boolean" },
+        "sleep_source_available": { "type": "boolean" },
+        "result": { "enum": ["adequate", "inadequate"] },
+        "reason": { "type": ["string", "null"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item02_sleep_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "sleep_start", "sleep_end", "citations"],
+      "properties": {
+        "source": { "enum": ["actigraphy", "position", "diary", "none"] },
+        "sleep_start": { "$ref": "#/$defs/hhmm" },
+        "sleep_end": { "$ref": "#/$defs/hhmm" },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item03_mean_24h": { "$ref": "#/$defs/bp_pair" },
+    "item04_mean_awake": { "$ref": "#/$defs/bp_pair" },
+    "item05_mean_asleep": { "$ref": "#/$defs/bp_pair" },
+    "item06_dip_percent_sbp": { "$ref": "#/$defs/num" },
+
+    "item07_htn_24h": { "$ref": "#/$defs/yes_no" },
+    "item08_htn_awake": { "$ref": "#/$defs/yes_no" },
+    "item09_htn_asleep": { "$ref": "#/$defs/yes_no" },
+
+    "item10_dipping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "citations"],
+      "properties": {
+        "result": { "enum": ["reverse_dipper", "non_dipper", "dipper", "extreme_dipper", "not_determinable"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item11_white_coat": { "$ref": "#/$defs/phenotype" },
+    "item12_masked": { "$ref": "#/$defs/phenotype" },
+
+    "item13_bpv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sd_awake", "sd_asleep", "hours_awake", "hours_asleep", "wsd_sbp", "category", "citations"],
+      "properties": {
+        "sd_awake": { "$ref": "#/$defs/num" },
+        "sd_asleep": { "$ref": "#/$defs/num" },
+        "hours_awake": { "$ref": "#/$defs/num" },
+        "hours_asleep": { "$ref": "#/$defs/num" },
+        "wsd_sbp": { "$ref": "#/$defs/num" },
+        "category": { "enum": ["normal", "high", "not_determinable"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item14_morning_surge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["post_wake_mean_sbp", "sleep_trough_sbp", "surge_mmhg", "category", "citations"],
+      "properties": {
+        "post_wake_mean_sbp": { "$ref": "#/$defs/num" },
+        "sleep_trough_sbp": { "$ref": "#/$defs/num" },
+        "surge_mmhg": { "$ref": "#/$defs/num" },
+        "category": { "enum": ["normal", "high", "not_determinable"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item15_high_risk_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["flags", "other_description", "citations"],
+      "properties": {
+        "flags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["none", "reverse_dipper", "nocturnal_hypertension", "other"] }
+        },
+        "other_description": { "type": ["string", "null"] },
+        "citations": { "$ref": "#/$defs/citations" }
+      }
+    },
+
+    "item16_certainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reason"],
+      "properties": {
+        "level": { "enum": ["definite", "probable", "needs_further_review"] },
+        "reason": { "type": "string" }
+      }
+    },
+
+    "item17_summary_fa": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 10 }
+    }
+  }
+}

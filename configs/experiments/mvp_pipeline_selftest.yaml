@@ -1,0 +1,39 @@
+# Pipeline self-test: no real model. Proves the plumbing and the evaluator are correct.
+#   mock/reference   -> must score 100% on every check
+#   mock/faulty      -> carries 4 planted errors; every one must be caught
+#   mock/broken_json -> must be recorded as invalid JSON, not repaired
+experiment: mvp_pipeline_selftest
+description: "Self-test of retrieval, prompting, storage and evaluation with deterministic mock models."
+
+protocol:
+  version: protocol/v1.1-siia
+  research_mode: true
+  few_shot: synthetic_template
+
+cutoffs:
+  bpv: 15
+  surge: 55
+  status: PROVISIONAL
+  source: >
+    Placeholders until the pilot fixes them (protocol README). 15 = example value in
+    reference_calculator.py docstring; 55 mmHg = sleep-trough surge cut-off cited in the protocol
+    README (Kario 2003).
+
+library:
+  registry: configs/library.yaml
+  chunking: {tokenizer: "tiktoken:cl100k_base", chunk_tokens: 512, overlap_tokens: 64}
+
+retrieval:
+  query_set: configs/queries/retrieval_v1.yaml
+  overrides: {}
+
+dataset:
+  path: datasets/synthetic_v1
+  reports: all
+
+repeats: 1
+
+models:
+  - {key: mock-reference, provider: mock, model: reference}
+  - {key: mock-faulty, provider: mock, model: faulty}
+  - {key: mock-broken-json, provider: mock, model: broken_json}
